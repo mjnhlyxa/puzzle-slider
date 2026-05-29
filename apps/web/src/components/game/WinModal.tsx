@@ -11,7 +11,7 @@ interface WinModalProps {
   onClose: () => void;
 }
 
-export function WinModal({ moves, time, boardSeed, onClose }: WinModalProps) {
+export function WinModal({ isOpen, moves, time, boardSeed, onClose }: WinModalProps) {
   const [name, setName] = useState(getPlayerName());
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);

@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui';
 import { generateSolvablePuzzle, generateSeed, applyMove, checkWin, getMovableTiles, SOLVED_BOARD } from '@/lib/puzzle';
-import type { Board, Position, GameState } from '@/types';
+import type { Board, Position } from '@/types';
 import { PuzzleGrid } from './Tile';
 import { WinModal } from './WinModal';
 import { useToast } from '@/components/ui';
@@ -20,7 +20,7 @@ export function GameBoard({ initialBoard, isSharedChallenge = false, boardSeed }
   });
   const [moves, setMoves] = useState(0);
   const [time, setTime] = useState(0);
-  const [status, setStatus] = useState<GameState['status']('idle');
+  const [status, setStatus] = useState<'idle' | 'playing' | 'won'>('idle');
   const [showWinModal, setShowWinModal] = useState(false);
   const [seed] = useState(boardSeed || generateSeed());
   const [showGiveUp, setShowGiveUp] = useState(false);

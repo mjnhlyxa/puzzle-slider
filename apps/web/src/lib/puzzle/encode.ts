@@ -23,7 +23,7 @@ export function urlStateToBoard(encoded: string): Board | null {
       const rowChars = flat.slice(i * 4, (i + 1) * 4);
       const row = rowChars.split('').map((c) => (c === '.' ? 0 : parseInt(c, 10)));
       if (row.some((n) => isNaN(n) || n < 0 || n > 15)) return null;
-      board.push(row as Board[number][]);
+      board.push(row as Board[number]);
     }
     return board;
   } catch {

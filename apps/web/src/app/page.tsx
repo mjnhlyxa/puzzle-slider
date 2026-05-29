@@ -3,14 +3,15 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui';
-import { getGameStats, SOLVED_BOARD } from '@/lib/puzzle';
-import { getGameStats as getStats } from '@/lib/player';
+import { SOLVED_BOARD } from '@/lib/puzzle/shuffle';
+import type { GameStats } from '@/lib/player';
+import { getGameStats } from '@/lib/player';
 
 export default function HomePage() {
-  const [stats, setStats] = useState({ bestMoves: null as number | null, gamesPlayed: 0 });
+  const [stats, setStats] = useState<GameStats>({ bestMoves: null, gamesPlayed: 0 });
 
   useEffect(() => {
-    setStats(getStats());
+    setStats(getGameStats());
   }, []);
 
   return (
